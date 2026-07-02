@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas de Imagenología · Samira Flores Romero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Scanline / vignette overlay -->
+<div class="crt-overlay" aria-hidden="true"></div>
+
+<!-- Top PACS-style bar -->
+<header class="pacs-bar">
+  <div class="pacs-left">
+    <span class="pacs-dot"></span>
+    <span class="pacs-title">IMAGENOLOGIA</span>
+    <span class="pacs-sep">/</span>
+    <span class="pacs-sub">visor de estudios</span>
+  </div>
+  <div class="pacs-center" id="clock">-- : -- : --</div>
+  <div class="pacs-right">
+    <span class="pacs-title">ESTUDIANTE</span>
+    <span class="pacs-value">FLORES ROMERO, SAMIRA</span>
+    <span class="pacs-title">MATERIA</span>
+    <span class="pacs-value">IMAGENOLOGÍA</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Proyecto final &middot; recopilación de estudio</p>
+        <h1>Atlas de<br><span class="hl">Imagenología</span></h1>
+        <p class="hero-desc">
+          Todas las láminas de los cuatro álbumes, reunidas en un solo visor:
+          radiología convencional, TAC, USG, RM, medicina nuclear, trauma
+          espinal, cadera, rodilla, muñeca, tobillo y semiología ósea.
+        </p>
+        <div class="hero-meta">
+          <div class="meta-chip"><span class="num" id="statPages">00</span><span class="lbl">láminas</span></div>
+          <div class="meta-chip"><span class="num" id="statAlbums">00</span><span class="lbl">álbumes</span></div>
+          <div class="meta-chip"><span class="num" id="statTopics">00</span><span class="lbl">temas</span></div>
+        </div>
+      </div>
+      <div class="hero-viewfinder">
+        <div class="vf-frame">
+          <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+          <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+          <img id="heroImg" src="assets/f1_page-1.jpg" alt="Vista previa del atlas">
+          <div class="vf-tag">FIG. 01 · RADIOLUCIDO / RADIOPACO</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="filter-row" id="filterRow">
+      <button class="filter-btn active" data-filter="all">Todo</button>
+      <!-- filled by JS -->
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Buscar por tema — ej. 'TAC', 'cadera', 'muñeca'…" autocomplete="off">
+      <span class="search-icon">⌕</span>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <div id="gallery"></div>
+
+  <p class="empty-state" id="emptyState" hidden>No se encontraron láminas para esa búsqueda.</p>
+
+</main>
+
+<footer class="site-footer">
+  <span>Atlas de Imagenología — proyecto de Samira Flores Romero</span>
+  <span class="footer-sep">·</span>
+  <span>Materia: Imagenología</span>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
+    <div class="lb-frame">
+      <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+      <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+      <img id="lbImg" src="" alt="">
+    </div>
+    <div class="lb-caption">
+      <div class="lb-tagrow">
+        <span class="lb-album" id="lbAlbum"></span>
+        <span class="lb-page" id="lbPage"></span>
+      </div>
+      <h3 id="lbTitle"></h3>
+      <p id="lbDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
